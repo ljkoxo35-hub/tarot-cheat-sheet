@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Complete Tarot Cheat Sheet — Reading with Lenora</title>
+<meta name="description" content="All 78 tarot cards — upright & reversed keywords — on 7 elegant pages. Free PDF download.">
+<meta property="og:title" content="The Complete Tarot Cheat Sheet">
+<meta property="og:description" content="All 78 cards, upright & reversed. Free PDF.">
+<style>
+  :root{
+    --gold:#d4af37; --gold-l:#ecd28e; --gold-d:#a87f1e;
+    --cream:#f2e6c9; --dim:rgba(242,230,201,.58);
+    --line:rgba(212,175,55,.38);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:Georgia,'Times New Roman',serif;
+    color:var(--cream);
+    background:
+      radial-gradient(1100px 560px at 50% -120px, rgba(212,175,55,.15), transparent 62%),
+      radial-gradient(900px 520px at 50% 112%, rgba(130,64,14,.16), transparent 60%),
+      linear-gradient(180deg,#160d04 0%,#100801 55%,#140b02 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+  }
+  main{max-width:520px;margin:0 auto;padding:56px 24px 40px;text-align:center}
+
+  .eyebrow{
+    font-size:12px;letter-spacing:5px;text-transform:uppercase;
+    color:var(--gold);margin-bottom:26px;
+  }
+  h1{
+    font-size:clamp(34px,9vw,46px);line-height:1.14;font-weight:normal;
+    letter-spacing:.5px;margin-bottom:18px;
+  }
+  .gold-text{
+    background:linear-gradient(180deg,var(--gold-l) 8%,var(--gold) 55%,var(--gold-d) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    font-weight:bold;
+  }
+  .sub{font-size:16.5px;line-height:1.65;color:var(--dim);margin-bottom:24px}
+  .sub b{color:var(--cream);font-weight:normal;border-bottom:1px solid var(--line)}
+
+  .perks{
+    display:flex;justify-content:center;gap:18px;flex-wrap:wrap;
+    font-family:'Times New Roman',Times,serif; /* lining figures — Georgia's old-style digits misalign in ALL-CAPS labels */
+    font-size:13px;letter-spacing:2px;color:var(--gold);
+    margin-bottom:34px;text-transform:uppercase;
+  }
+  .perks span::before{content:'✦ ';opacity:.8}
+
+  /* framed cover */
+  .frame{
+    position:relative;max-width:400px;margin:0 auto 42px;
+    padding:12px;
+    background:rgba(255,255,255,.025);
+    border:1px solid var(--line);
+    box-shadow:0 34px 90px rgba(0,0,0,.65), 0 4px 18px rgba(0,0,0,.5);
+  }
+  .frame::after{
+    content:'';position:absolute;inset:5px;
+    border:1px solid rgba(212,175,55,.22);pointer-events:none;
+  }
+  .frame img{display:block;width:100%;height:auto}
+
+  /* form */
+  form{max-width:420px;margin:0 auto}
+  .form-title{font-size:19px;margin-bottom:16px;letter-spacing:.5px}
+  input[type=email]{
+    width:100%;padding:16px 18px;margin-bottom:12px;
+    background:rgba(0,0,0,.38);border:1px solid var(--line);
+    color:var(--cream);font-family:Georgia,serif;font-size:16px;
+    border-radius:3px;outline:none;transition:border-color .2s, box-shadow .2s;
+  }
+  input[type=email]::placeholder{color:rgba(242,230,201,.35)}
+  input[type=email]:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.12)}
+  button{
+    width:100%;padding:17px;border:none;border-radius:3px;cursor:pointer;
+    font-family:Georgia,serif;font-size:16px;font-weight:bold;letter-spacing:2px;
+    color:#201200;text-transform:uppercase;
+    background:linear-gradient(135deg,var(--gold-l) 0%,var(--gold) 48%,#b8891f 100%);
+    box-shadow:0 12px 34px rgba(212,175,55,.22);
+    transition:filter .2s, transform .15s;
+  }
+  button:hover{filter:brightness(1.08)}
+  button:active{transform:translateY(1px)}
+  /* v1 interim CTA (mimics the gold button) */
+  .cta-wrap{max-width:420px;margin:0 auto}
+  a.cta-link{
+    display:block;text-align:center;padding:17px;border-radius:3px;text-decoration:none;
+    font-family:Georgia,serif;font-size:16px;font-weight:bold;letter-spacing:2px;
+    color:#201200;text-transform:uppercase;
+    background:linear-gradient(135deg,var(--gold-l) 0%,var(--gold) 48%,#b8891f 100%);
+    box-shadow:0 12px 34px rgba(212,175,55,.22);
+    transition:filter .2s, transform .15s;
+  }
+  a.cta-link:hover{filter:brightness(1.08)}
+  .fine{font-size:12px;color:rgba(242,230,201,.4);margin-top:14px;letter-spacing:.5px}
+
+  .divider{
+    margin:46px 0;color:var(--gold);opacity:.55;
+    letter-spacing:10px;font-size:13px;
+  }
+
+  /* etsy */
+  .shop h2{font-size:23px;font-weight:normal;margin-bottom:12px;letter-spacing:.5px}
+  .shop p{font-size:15px;line-height:1.6;color:var(--dim);margin-bottom:22px}
+  .btn-ghost{
+    display:inline-block;padding:15px 34px;border:1px solid var(--gold);
+    border-radius:3px;color:var(--gold-l);text-decoration:none;
+    font-size:14px;letter-spacing:2.5px;text-transform:uppercase;
+    transition:background .2s, color .2s;
+  }
+  .btn-ghost:hover{background:rgba(212,175,55,.12);color:#fff}
+
+  footer{
+    margin-top:56px;padding-top:22px;border-top:1px solid rgba(212,175,55,.15);
+    font-size:12px;letter-spacing:1.5px;color:rgba(242,230,201,.38);
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">✦&ensp;Reading with Lenora&ensp;✦</p>
+
+  <h1>The Complete<br><span class="gold-text">Tarot Cheat Sheet</span></h1>
+
+  <p class="sub">Every one of the <b>78 cards</b> — upright &amp; reversed keywords — gathered on 7 elegant pages. Keep it beside your deck and read with confidence.</p>
+
+  <div class="perks">
+    <span>78 Cards</span><span>7 Pages</span><span>Instant PDF</span>
+  </div>
+
+  <div class="frame">
+    <img src="assets/cover.jpg" alt="The Complete Tarot Cheat Sheet — cover preview">
+  </div>
+
+  <!-- v1 interim: direct-download CTA — Brevo email form replaces this in the next push -->
+  <div class="cta-wrap">
+    <a href="thanks.html" class="cta-link">Get the Free PDF ✦</a>
+    <p class="fine">Instant download · 7 pages · Yours to keep</p>
+  </div>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <section class="shop">
+    <h2>Want a reading, just for you?</h2>
+    <p>Personalized tarot readings and digital decks —<br>hand-crafted in my Etsy shop.</p>
+    <a class="btn-ghost" href="https://www.etsy.com/shop/ReadingWithLenora" target="_blank" rel="noopener">Browse the Shop →</a>
+  </section>
+
+  <footer>© 2026 Reading with Lenora &ensp;·&ensp; Tarot · Intuition · Self-reflection</footer>
+</main>
+</body>
+</html>
