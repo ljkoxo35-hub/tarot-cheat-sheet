@@ -86,17 +86,10 @@
   }
   button:hover{filter:brightness(1.08)}
   button:active{transform:translateY(1px)}
-  /* v1 interim CTA (mimics the gold button) */
-  .cta-wrap{max-width:420px;margin:0 auto}
-  a.cta-link{
-    display:block;text-align:center;padding:17px;border-radius:3px;text-decoration:none;
-    font-family:Georgia,serif;font-size:16px;font-weight:bold;letter-spacing:2px;
-    color:#201200;text-transform:uppercase;
-    background:linear-gradient(135deg,var(--gold-l) 0%,var(--gold) 48%,#b8891f 100%);
-    box-shadow:0 12px 34px rgba(212,175,55,.22);
-    transition:filter .2s, transform .15s;
-  }
-  a.cta-link:hover{filter:brightness(1.08)}
+  /* brevo signup form extras */
+  .input--hidden{display:none}
+  .form-error{font-size:13px;color:#e8a09a;margin-top:12px;letter-spacing:.5px;line-height:1.5}
+  button:disabled{filter:saturate(.45) brightness(.75);cursor:default}
   .fine{font-size:12px;color:rgba(242,230,201,.4);margin-top:14px;letter-spacing:.5px}
 
   .divider{
@@ -137,11 +130,18 @@
     <img src="assets/cover.jpg" alt="The Complete Tarot Cheat Sheet — cover preview">
   </div>
 
-  <!-- v1 interim: direct-download CTA — Brevo email form replaces this in the next push -->
-  <div class="cta-wrap">
-    <a href="thanks.html" class="cta-link">Get the Free PDF ✦</a>
-    <p class="fine">Instant download · 7 pages · Yours to keep</p>
-  </div>
+  <!-- Brevo signup form — simple HTML embed; fetch shim redirects to thanks.html on success -->
+  <form id="sib-form" method="POST" action="https://37ec0f10.sibforms.com/serve/MUIFACF4F1E8AjLY8pfG2jcf67FhHqqVD6XG2d9AFvBfQb-7mCQTw3cRgWx2pf2QbWovjnjSnnFBBeyK5DgCiMWJQ7xOl8spSO5bK7QAvI9d2F0Jp-4wjnKiiO56-wWi6UXZpsX8wcQfeG4CoTzdVrd9szkL1TGjWmg3VC-90h7W2TWIZ8vYJ_aK023zyHydPhKnUeEs3KDu5pFvcA==">
+    <p class="form-title">Get the Free PDF ✦</p>
+    <input type="email" id="EMAIL" name="EMAIL" autocomplete="email" required placeholder="YOUR EMAIL ADDRESS">
+    <button type="submit">Get Instant Access ✦</button>
+    <p class="form-error" id="form-error" hidden></p>
+    <p class="fine">Instant download · No spam, ever</p>
+    <input type="text" name="email_address_check" value="" class="input--hidden" tabindex="-1" autocomplete="off">
+    <input type="hidden" name="locale" value="en">
+    <input type="hidden" name="html_type" value="simple">
+  </form>
+  <noscript><p class="fine">JavaScript is off — <a href="thanks.html" style="color:var(--gold)">get the PDF directly</a>.</p></noscript>
 
   <div class="divider">✦ ✦ ✦</div>
 
@@ -153,5 +153,24 @@
 
   <footer>© 2026 Reading with Lenora &ensp;·&ensp; Tarot · Intuition · Self-reflection</footer>
 </main>
+<script>
+(function(){
+  var form=document.getElementById('sib-form');
+  if(!form)return;
+  var btn=form.querySelector('button[type=submit]');
+  var err=document.getElementById('form-error');
+  var label=btn.textContent;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    err.hidden=true;
+    btn.disabled=true;btn.textContent='Sending…';
+    var body=new URLSearchParams(new FormData(form));
+    fetch(form.action,{method:'POST',body:body,headers:{'Accept':'application/json'}})
+      .then(function(r){if(!r.ok)throw new Error('http');return r.json();})
+      .then(function(d){if(d&&d.success){window.location.href='thanks.html';}else{throw new Error('resp');}})
+      .catch(function(){btn.disabled=false;btn.textContent=label;err.textContent='Hmm, that didn’t go through — please try again.';err.hidden=false;});
+  });
+})();
+</script>
 </body>
 </html>
